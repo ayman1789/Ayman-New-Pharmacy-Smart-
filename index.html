@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>صيدلية الدكتور أيمن القاضي</title>
+  <meta name="description" content="موقع صيدلية الدكتور أيمن القاضي — أدوات ذكية ومساعدون شخصيون للصيدلي، وخدمات علمية وتسويقية" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a0b0e;          /* أسود داكن */
+      --panel:#111317;       /* بانل داكن */
+      --muted:#9aa3b2;       /* نص خافت */
+      --text:#f5f7fb;        /* نص فاتح */
+      --gold:#facc15;        /* أصفر ذهبي */
+      --neon:#39ff14;        /* أخضر فسفوري */
+      --accent:#22c55e;      /* أخضر حيادي */
+      --cardBorder: linear-gradient(135deg, rgba(250,204,21,.85), rgba(57,255,20,.85));
+      --glow: 0 0 24px rgba(250,204,21,.25), 0 0 36px rgba(57,255,20,.2);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;scroll-behavior:smooth;background:var(--bg);color:var(--text);font-family:"Cairo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1150px;margin:auto;padding:24px}
+
+    /* رأس الصفحة */
+    header{
+      position:relative;
+      border-radius:24px;
+      padding:28px 24px;
+      background:
+        radial-gradient(1200px 400px at 80% -10%, rgba(57,255,20,.10), transparent 60%),
+        radial-gradient(900px 400px at -10% -20%, rgba(250,204,21,.10), transparent 60%),
+        linear-gradient(180deg, #0c0f14, #0a0b0e 40%);
+      box-shadow: var(--glow);
+      overflow:hidden;
+    }
+    .brand{
+      display:flex;align-items:center;gap:18px;flex-wrap:wrap
+    }
+    .brand img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(57,255,20,.25))}
+    .brand-title{
+      font-weight:900;line-height:1.05;
+      font-size:clamp(28px,5.3vw,56px);
+      letter-spacing:.5px;
+      background:linear-gradient(90deg, var(--gold), var(--neon));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      text-shadow:0 0 18px rgba(250,204,21,.25);
+    }
+    .brand-sub{color:var(--muted);font-weight:600;margin-top:4px}
+
+    /* أقسام */
+    section{margin-top:34px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .section-title{font-size:clamp(18px,3.5vw,28px);font-weight:800}
+    .badge{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.35);color:#f8f7ea}
+
+    /* شبكة الكروت */
+    .grid{
+      display:grid;gap:14px;
+      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    }
+    .card{
+      display:flex;align-items:flex-start;gap:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border-radius:18px;padding:14px 14px;min-height:82px;
+      border:1px solid transparent;
+      background-origin:border-box;
+      position:relative;isolation:isolate;
+    }
+    .card::before{content:"";position:absolute;inset:0;border-radius:18px;padding:1px;
+      background:var(--cardBorder); -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor; mask-composite:exclude;opacity:.85
+    }
+    .card:hover{transform:translateY(-3px);transition:.2s ease;box-shadow:0 8px 24px rgba(0,0,0,.4), 0 0 30px rgba(57,255,20,.12)}
+
+    .icon{flex:0 0 auto;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+      background:radial-gradient(circle at 30% 20%, rgba(57,255,20,.3), rgba(250,204,21,.25));
+      border:1px solid rgba(250,204,21,.35);font-size:22px;filter:drop-shadow(0 0 10px rgba(57,255,20,.15))
+    }
+    .label{font-weight:800;line-height:1.35;font-size:16px}
+    .hint{color:var(--muted);font-size:12px;margin-top:4px}
+
+    /* CTA أسفل الصفحة */
+    .cta{
+      margin-top:30px;padding:18px;border-radius:18px;background:linear-gradient(135deg, rgba(250,204,21,.10), rgba(57,255,20,.10));
+      border:1px solid rgba(250,204,21,.35);text-align:center
+    }
+    .cta a{font-weight:900;color:#10140a;background:linear-gradient(90deg,var(--gold),var(--neon));
+      padding:8px 12px;border-radius:12px;display:inline-block;box-shadow:0 6px 18px rgba(250,204,21,.25)}
+
+    footer{margin-top:28px;padding:16px 0;border-top:1px dashed rgba(250,204,21,.35);text-align:center;color:#e7e7df}
+    footer small{opacity:.95}
+
+    /* تحسين اللمس */
+    @media (hover:hover){.card:active{transform:translateY(0)}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="https://i.imgur.com/LVe9l27.png" alt="لوجو صيدلية الدكتور أيمن القاضي" />
+        <div>
+          <div class="brand-title">صيدلية الدكتور أيمن القاضى</div>
+          <div class="brand-sub">مساعدون شخصيون ذكيون وخدمات للصيدلية — فتح كل أداة في نافذة جديدة</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- القسم الأول: Prompt Engineering -->
+    <section id="prompt-engineering">
+      <div class="section-head">
+        <h2 class="section-title">القسم الأول: Prompt Engineering</h2>
+        <span class="badge">للصياغة الذكية</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="https://chatgpt.com/g/g-9L30hNkJG-prompt-enhancer" target="_blank" rel="noopener">
+          <div class="icon" aria-hidden="true">🧠</div>
+          <div>
+            <div class="label">كتابة برومت بشكل احترافى</div>
+            <div class="hint">صياغة أوامر دقيقة وفعّالة</div>
+          </div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-6808e3ab2e0c81918363208b301edafe-photo-prompt-builder" target="_blank" rel="noopener">
+          <div class="icon" aria-hidden="true">🖼️</div>
+          <div>
+            <div class="label">إنشاء برومت للصور باحترافية عالية</div>
+            <div class="hint">بناء أوصاف صور متسقة لإخراج بصري قوي</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- القسم الثاني: Scientific Help -->
+    <section id="scientific-help">
+      <div class="section-head">
+        <h2 class="section-title">القسم الثانى: Scientific Help</h2>
+        <span class="badge">مساعدة علمية</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="https://chatgpt.com/g/g-67ecab18c8cc8191b0d1c88073c6a2d3-diagnosis-help" target="_blank" rel="noopener">
+          <div class="icon">🩺</div>
+          <div class="label">Diagnosis Help</div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-67ee6288733c8191a29b5582f70a1d0b-qrh-lthlyl-wtqryr-lsh" target="_blank" rel="noopener">
+          <div class="icon">🧪</div>
+          <div class="label">قراءة التحاليل وتقارير الأشعة</div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-67ee646982008191b18309c16952b210-side-effects-of-drugs" target="_blank" rel="noopener">
+          <div class="icon">⚠️</div>
+          <div class="label">Side Effects Of Drugs</div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-67ec9c62e12881918f523e726691ce68-dr-baby" target="_blank" rel="noopener">
+          <div class="icon">👶</div>
+          <div class="label">طبيب الأطفال — تطعيمات وتغذية</div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-67ec96d7f6648191bfd06fa3b12baddd-pharmaceutical-compounding-expert" target="_blank" rel="noopener">
+          <div class="icon">⚗️</div>
+          <div class="label">Pharmaceutical Compounding Expert</div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-67ec91e64fe88191b30e9d27a32c8093-pregnancy-coach" target="_blank" rel="noopener">
+          <div class="icon">🤰</div>
+          <div class="label">Pregnancy Coach</div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-67ec0521714c81918932325c2c62969d-l-lj-lmnzl-wl-shb" target="_blank" rel="noopener">
+          <div class="icon">🌿</div>
+          <div class="label">العلاج المنزلي والأعشاب</div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-67e7e3ba4e748191867dccaeb685f5eb-khbyr-ltgdhy" target="_blank" rel="noopener">
+          <div class="icon">🍽️</div>
+          <div class="label">خبير الخطط الغذائية والوزن المثالي</div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-67e75581283c819197571c3823701b6d-dose-calculation" target="_blank" rel="noopener">
+          <div class="icon">📏</div>
+          <div class="label">Dose Calculation</div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-67e53ab1820881919d6c53f0ec4068df-over-dose-and-poison-doctor" target="_blank" rel="noopener">
+          <div class="icon">☠️</div>
+          <div class="label">Over Dose and Poison Doctor</div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-67e413da38d0819184bf249600495d1f-patient-counselling" target="_blank" rel="noopener">
+          <div class="icon">🗣️</div>
+          <div class="label">Patient Counselling Doctor</div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-x3fRgyRkV-drug-interaction-explorer" target="_blank" rel="noopener">
+          <div class="icon">🔀</div>
+          <div class="label">Drug-Drug Interaction Doctor</div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-67fb03c1a9b88191b36b3baaf4a71e1d-dktwr-kbd-wkl-liverkidney-pro" target="_blank" rel="noopener">
+          <div class="icon">🫁</div>
+          <div class="label">دكتور كبد وكلى</div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-67fb00e14e188191bbd3f6e3dd70da78-khbyr-lqlb-wldw-cardiopharma-pro" target="_blank" rel="noopener">
+          <div class="icon">❤️</div>
+          <div class="label">خبير القلب والدواء</div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-67fb60e850948191aaf91c16e0f649a5-d-bshr-wsh-r-stshry-ljldy-wltjmyl" target="_blank" rel="noopener">
+          <div class="icon">🧴</div>
+          <div class="label">skin and hair doctor</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- القسم الثالث: التسويق وكتابة المحتوى -->
+    <section id="marketing">
+      <div class="section-head">
+        <h2 class="section-title">القسم الثالث: التسويق وكتابة المحتوى</h2>
+        <span class="badge">للنمو والانتشار</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="https://chatgpt.com/g/g-67ed38f20c888191aa98943b520595ad-success-story-content-creation" target="_blank" rel="noopener">
+          <div class="icon">🏆</div>
+          <div class="label">Success Story Content Creation</div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-67ed368d1c0881919220d7b9d46668f0-khbyr-lmhtw-lfyrwsy-lvyrljy" target="_blank" rel="noopener">
+          <div class="icon">🧲</div>
+          <div class="label">خبير المحتوى الفيروسي (الڤايرالجي)</div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-67ed3311d4d08191a80257c7e7abca55-emotional-content-creation" target="_blank" rel="noopener">
+          <div class="icon">💬</div>
+          <div class="label">Emotional content creation</div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-67ed2e9afa888191857d7ada8f3f6486-hook-technique-content-creation" target="_blank" rel="noopener">
+          <div class="icon">🎣</div>
+          <div class="label">hook technique content creation</div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-67ecb55f2dc48191a82130e3d97a5c07-dd-kht-tswyqy-llsydly" target="_blank" rel="noopener">
+          <div class="icon">📈</div>
+          <div class="label">إعداد خطة تسويقية للصيدلية</div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-67ecb051ed68819196fd1b0615642a0b-khbyr-mhtw-shhr-llsydlyt" target="_blank" rel="noopener">
+          <div class="icon">🗓️</div>
+          <div class="label">خبير محتوى شهري للصيدليات</div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-67ec0f567d18819181168955449a7053-slwb-coi-tklfh-dm-ltsrf-f-ktb-lmhtw" target="_blank" rel="noopener">
+          <div class="icon">💡</div>
+          <div class="label">أسلوب COI — تكلفة عدم التصرف في كتابة المحتوى</div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-67ec0c98abd481919fde1d427bf58767-roi-slwb-l-yd-mn-lstthmr-f-ktb-lmhtw" target="_blank" rel="noopener">
+          <div class="icon">🎯</div>
+          <div class="label">ROI — أسلوب العائد من الاستثمار في كتابة المحتوى</div>
+        </a>
+        <a class="card" href="https://chatgpt.com/g/g-67e540e1762c81918c13199adb23f629-ktb-lbwstt-lqssy-storymarketer" target="_blank" rel="noopener">
+          <div class="icon">🖋️</div>
+          <div class="label">كاتب البوستات القصصية – StoryMarketer</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- القسم الرابع: المبيعات -->
+    <section id="sales">
+      <div class="section-head">
+        <h2 class="section-title">القسم الرابع: المبيعات</h2>
+        <span class="badge">تحويل ونتائج</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="https://chatgpt.com/g/g-67eea2605a588191a5f4406da0c2c9b2-professional-salesman" target="_blank" rel="noopener">
+          <div class="icon">🛍️</div>
+          <div class="label">Professional Sales-man</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- القسم الخامس: إنشاء الصور -->
+    <section id="images">
+      <div class="section-head">
+        <h2 class="section-title">القسم الخامس: إنشاء الصور</h2>
+        <span class="badge">إبداع بصري</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="https://sora.chatgpt.com/explore" target="_blank" rel="noopener">
+          <div class="icon">🎥</div>
+          <div class="label">Sora</div>
+        </a>
+        <a class="card" href="https://ideogram.ai/t/explore" target="_blank" rel="noopener">
+          <div class="icon">🖌️</div>
+          <div class="label">Ideogram</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta">
+      <p>لو حابب تحترف الذكاء الاصطناعي وتتعلم أكتر، انضم لعائلة
+        <a href="https://wa.me/201044144295" target="_blank" rel="noopener">AI Smart Man</a>
+        — أكاديمية AI Smart بتقدملك كورس احترافي مخصص لاحتراف أدوات الذكاء الاصطناعي في المجال الطبي، بما يؤهل مشروعك إنه يبقى براند ويزود دخلك.
+      </p>
+    </div>
+
+    <footer>
+      <small>جميع الحقوق محفوظة لدى DR/Ayman El-Kady© — صيدلية الدكتور أيمن القاضى 2025</small>
+    </footer>
+  </div>
+</body>
+</html>
